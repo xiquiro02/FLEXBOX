@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acticidad C Flexbox y BEM</title>
+    <link rel="stylesheet" href="Estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- 1. Barra de navegación -->
+    <header class="barranav">
+            <h1 class="barranav__titulo">Mi Empresa de Velitas</h1>
+        <nav class="barranav__menu">
+                <a href="#menu"     class="barranav__enlace">Inicio</a>
+                <a href="#services" class="barranav__enlace">Servicios</a>
+                <a href="#products" class="barranav__enlace">Productos</a>
+                <a href="#contact"  class="barranav__enlace">Contacto</a>
+        </nav>
+    </header>
+
+    <main class="contenidoprincipal">
+
+
+        <!-- 2. Tarjeta de producto -->
+        <section class="tarjeta">
+            <h1 class="tarjeta__titulo">Velas de Aromas</h1>
+            <img src="Imagenes/VELAS.jpg" alt="Vela Aromática" class="tarjeta__imagen">
+            <p class="tarjeta__descripcion">Las velas de aromas son ideales para crear un ambiente relajante y acogedor. Disponibles en una variedad de fragancias, nuestras velas están hechas con cera natural y mechas de algodón.</p>
+            <button class="tarjeta__boton">Ver más</button>
+        </section>
+
+                    <h2 class="galeria__titulo">Galeria de Productos</h2>
+        <!-- 3. Galería de imágenes -->
+        <section class="galeria">
+            <img src="Imagenes/Fila 01 Vela.jpg" alt="Vela Aromática 1" class="galeria__imagen">
+            <img src="Imagenes/Fila 02 Vela.jpg" alt="Vela Aromática 2" class="galeria__imagen">
+            <img src="Imagenes/Fila 03 Vela.jpeg" alt="Vela Aromática 3" class="galeria__imagen">
+            <img src="Imagenes/Fila 04 Vela.jpg" alt="Vela Aromática 4" class="galeria__imagen">
+            <img src="Imagenes/Fila 05 Vela.jpg" alt="Vela Aromática 5" class="galeria__imagen">
+        </section>
+
+        <!-- 4. Formulario de contacto -->
+        <fieldset class="formulariocontacto">
+        <legend class="formulariocontacto__titulo">Formulario de Contacto</legend>
+        <form action="#" method="get" enctype="multipart/form-data" class="formulariocontacto__datosformulario">
+
+            <div class="formulariocontacto__fila">
+            <label for="name" class="formulariocontacto__label">Nombre:</label>
+            <input type="text" id="name" name="name" placeholder="Ingrese su nombre" required class="formulariocontacto__input">
+            </div>
+
+            <div class="formulariocontacto__fila">
+            <label for="lastname" class="formulariocontacto__label">Apellido:</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Ingrese su apellido" required class="formulariocontacto__input">
+            </div>
+
+            <div class="formulariocontacto__fila">
+            <label for="phone" class="formulariocontacto__label">Teléfono:</label>
+            <input type="tel" id="phone" name="phone" required class="formulariocontacto__input">
+            </div>
+
+            <div class="formulariocontacto__fila">
+            <label for="email" class="formulariocontacto__label">Correo Electrónico:</label>
+            <input type="email" id="email" name="email" required class="formulariocontacto__input">
+            </div>
+
+            <div class="formulariocontacto__fila">
+            <label for="message" class="formulariocontacto__label">Mensaje:</label>
+            <textarea id="message" name="message" rows="4" required class="formulariocontacto__input"></textarea>
+            </div>
+
+            <button type="submit" class="formulariocontacto__boton">Enviar</button>
+        </form>
+        </fieldset>
+
+        <!-- 5. Encabezado de sección -->
+        <section class="encabezado">
+            <h2 class="encabezado__titulo">Encabezados de Sección</h2>
+            <div class="encabezado__contenedor">
+                <i class="encabezado__bi bi-flower3"></i>
+                <h3 class="encabezado__texto">Aromas Florales</h3>
+            </div>
+            <div class="encabezado__contenedor">
+                <i class="encabezado__bi bi-arrow-through-heart-fill"></i>
+                <h3 class="encabezado__texto">Aromas Cítricos</h3>
+            </div>
+            <div class="encabezado__contenedor">
+                <i class="encabezado__bi bi-apple"></i>
+                <h3 class="encabezado__texto">Aromas Frutales</h3>
+            </div>
+            <div class="encabezado__contenedor">
+                <i class="encabezado__bi bi-brilliance"></i>
+                <h3 class="encabezado__texto">Aromas Dulces</h3>
+            </div>
+        </section>
+
+        <!-- 6. Lista de tareas -->
+        <section class="listatareas">
+            <h2 class="listatareas__titulo">Lista de tareas de Lanzamiento</h2>
+            <h3 class="listatareas__subtitulo">Producto y marca:</h3>
+            <ul class="listatareas__grupodetareas"> 
+                <li class="listatareas__tarea">Definir la identidad de la marca (nombre, logo, colores).</li>
+                <li class="listatareas__tarea">Obtener todos los materiales y proveedores necesarios (cera, mechas, esencias, envases, etiquetas).</li>
+                <li class="listatareas__tarea">Establecer los precios de los productos.</li>
+            </ul>
+            <h3 class="listatareas__subtitulo">Estrategia de lanzamiento:</h3>
+            <ul class="listatareas__grupodetareas">
+                <li class="listatareas__tarea">Crear una página web y perfiles en redes sociales.</li>
+                <li class="listatareas__tarea">Desarrollar contenido promocional (fotos, videos, descripciones de productos).</li>
+                <li class="listatareas__tarea">Planificar una campaña de marketing (publicidad en redes sociales, colaboraciones con influencers, promociones especiales).</li>
+            </ul>
+        </section>
+
+        <!-- 7. Testimonial -->
+        <div class="testimonial">
+            <h3 class="testimonial__titulo"> Testimonio de cliente:</h3>
+            <img src="Imagenes/Avatar.png" alt="Cliente Satisfecho" class="testimonial__avatar">
+            <p class="testimonial__texto">“Las velas son simplemente maravillosas. Los aromas son intensos pero no abrumadores, y la calidad es excelente. ¡Definitivamente volveré a comprar!”</P>
+        </div>
+    </main>
+    
+    <!-- 8. Footer con 3 columnas -->
+    <footer class="footer">
+        <div class="footer__columna">
+            <h4 class="footer__titulo">Redes Sociales</h4>
+            <a href="#facebook"  class="footer__enlace">Facebook</a>
+            <a href="#twitter"   class="footer__enlace">Twitter</a>
+            <a href="#instagram" class="footer__enlace">Instagram</a>
+        </div>
+        <div class="footer__columna">
+            <h4 class="footer__titulo">Contactos</h4>
+            <i class="footer__bi bi-geo-alt-fill"></i>
+            <p class="footer__texto">Av. Principal 123, Paris, Francia</p>
+            <i class="footer__bi bi-telephone-fill"></i>
+            <p class="footer__texto"> +58 123456789</p>
+            <i class="footer__bi bi-envelope-at-fill"></i>
+            <p class="footer__texto">example123@gmail.com</p>
+        </div>
+        <div class="footer__columna">
+            <h4 class="footer__titulo">Ayuda</h4>
+            <a href="#preguntas" class="footer__enlace">Preguntas Frecuentes</a>
+            <a href="#soporte" class="footer__enlace">Soporte al Cliente</a>
+        </div>
+    </footer>
+    </legend>
+</body>
+</html>
