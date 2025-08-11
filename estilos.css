@@ -1,0 +1,394 @@
+/* Importa una fuente personalizada desde Google Fonts llamada 'Berkshire Swash' */
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
+
+/* Selector universal: aplica estilos a todos los elementos de la página */
+* {
+    padding: 0;                /* Elimina el espacio interno (padding) por defecto en todos los elementos */
+    margin: 0;                 /* Elimina el margen por defecto en todos los elementos */
+    box-sizing: border-box;    /* Hace que el ancho de los elementos incluya padding y borde */
+}
+/* Variables CSS (Custom Properties) para colores y estilos globales */
+:root{
+    --titulo-principal: #2A4D69;                 
+    --blanco: white;                             
+    --negro: black;                              
+    --barranav: #fac56a;                         
+    --barranav-enlace: navy;                     
+    --tarjeta: #FF63AD;                          
+    --tarjeta-boton: #63FFB5;                    
+    --tarjeta-boton-letra:#7500A3;              
+    --formulario-boton: #FFA163;                
+    --formulario-boton-letra: #050a8b;          
+    --encabezados-titulo: #E30B5C;             
+    --encabezados-contenedor: #000075;           
+    --encabezados-icono: #c49a6c;                
+    --lista-titulo: #440E03;                     
+    --lista-subtitulo: #F4320B;                  
+    --lista-tarea-fondo: #FFFFB8;                
+    --testimonial: #82deff;                      
+    --testimonial-texto: #bf0020;                
+    --precios-fondo: #75003B;                    
+    --precios-titulo: #FFE6F2;                   
+    --precios-fondo-borde: white;                
+    --precios-borde: #FFFF2E;                    
+    --precios-valor: #ff0000;                    
+    --sidebar-fondo: #2c3e50;                    
+    --sidebar-icono: white;                      
+    --sidebar-titulo: #FFFFB8;                   
+    --sidebar-items: #D3FFAE;                    
+    --sidebar-items-texto: #204600;              
+    --footer: #333;                              
+    --footer-titulo: white;                      
+    --footer-border-titulo-iconos: #ff9800;      
+    --footer-enlace-texto: #bab9b9;              
+    --footer-enlace-hover: white;                
+}
+/* Estilos para el cuerpo de la página */
+body {
+    font-family: "Berkshire Swash", serif;       /* Aplica la fuente importada con serif como respaldo */
+    background: linear-gradient( #9dffe7, #fb8ffb, #fac56a); /* Degradado de colores pastel como fondo */
+}
+/* ========== 1. Barra de navegación ========== */
+.barranav{
+    background-color: var(--barranav);          
+    padding: 30px;                               /* Espacio interno */
+    display: flex;                               /* Activa Flexbox */
+    justify-content: space-between;              /* Distribuye elementos a los extremos */
+    align-items: center;                         /* Centra verticalmente */
+}
+.barranav__titulo{
+    font-size: 50px;                             /* Tamaño grande para el título */
+    color: var(--titulo-principal);              /* Color definido en variables */
+    letter-spacing: 5px;                         /* Espaciado entre letras */
+}
+.barranav__menu{
+    display: flex;                               /* Muestra los enlaces en fila */
+    gap: 30px;                                   /* Espacio entre enlaces */
+}
+.barranav__enlace{
+    text-decoration: none;                       /* Sin subrayado */
+    font-size: 25px;                             /* Texto grande */
+    color: var(--barranav-enlace);               /* Azul marino */
+    border: var(--blanco) solid 5px;             /* Borde blanco grueso */
+    padding: 5px;                                /* Espacio interno */
+}
+.barranav__enlace:hover{
+    color: var(--blanco);                        /* Texto blanco al pasar el mouse */
+    background-color: var(--barranav-enlace);    /* Fondo azul marino al pasar el mouse */
+}
+/* ========== 2. Tarjeta de producto ========== */
+.tarjeta{
+    display: flex;                               /* Flexbox */
+    flex-direction: column;                      /* Elementos en columna */
+    align-items: center;                         /* Centrar horizontalmente */
+    background-color: var(--tarjeta);            /* Fondo rosa */
+    max-width: 25%;                              /* Máximo ancho relativo */
+    padding: 25px;                               /* Espacio interno */
+    border-radius: 10px;                         /* Bordes redondeados */
+    box-shadow: 2px 2px 9px var(--negro);        /* Sombra negra */
+    gap: 15px;                                   /* Espacio entre elementos internos */
+    margin: 40px auto;                           /* Centrar tarjeta con margen */
+}
+.tarjeta__titulo{
+    font-size: 30px;                             /* Tamaño de título */
+    text-align: center;                          /* Centrado */
+    padding: 20px;                               /* Espaciado */
+}
+.tarjeta__imagen{
+    max-width: 50%;                              /* Máximo al 50% */
+    height: auto;                                /* Mantiene proporción */
+}
+.tarjeta__descripcion{
+    font-size: 20px;                             /* Tamaño mediano */
+    text-align: justify;                         /* Texto justificado */
+    padding: 10px;                               /* Espaciado */
+}
+.tarjeta__boton{
+    font-family:'Times New Roman', Times, serif; /* Fuente clásica */
+    font-weight: bold;                           /* Negrita */
+    font-size: 20px;                             /* Tamaño mediano */
+    border: none;                                /* Sin borde */
+    border-radius:8px;                           /* Bordes redondeados */
+    padding: 10px;                               /* Espacio interno */
+    background-color: var(--tarjeta-boton);      /* Verde */
+    color: var(--tarjeta-boton-letra);           /* Texto morado */
+}
+.tarjeta__boton:hover{
+    background-color: var(--tarjeta-boton-letra);/* Fondo morado al pasar mouse */
+    color: var(--tarjeta-boton);                 /* Texto verde al pasar mouse */
+}
+/* ========== 3. Galería de imágenes ========== */
+.galeria{
+    display: flex;                               /* Flexbox */
+    flex-wrap: nowrap;                           /* No permite salto de línea */
+    gap: 30px;                                   /* Espacio entre imágenes */
+    justify-content: center;                     /* Centrar imágenes */
+}
+.galeria__titulo{
+    font-size: 30px;                             /* Tamaño de título */
+    text-align: center;                          /* Centrado */
+    padding: 20px;                               /* Espaciado */
+}
+.galeria__imagen{
+    max-width: 300px;                            /* Ancho máximo */
+    height: auto;                                /* Mantener proporción */
+    border-radius: 20px;                         /* Bordes redondeados */
+}
+/* ========== 4. Formulario de contacto ========== */
+.formulariocontacto{
+    display: flex;                               /* Usar Flexbox para alinear los elementos */
+    justify-content: center;                     /* Centrar contenido horizontalmente */
+    max-width: 800px;                             /* Limitar el ancho máximo del formulario */
+    padding: 10px;                                /* Espacio interno */
+    margin-top: 50px;                             /* Espacio superior */
+    margin-bottom: 50px;                          /* Espacio inferior */
+    margin: 40px auto;                            /* Centrar horizontalmente con margen vertical */
+    background-color: var(--blanco);              /* Fondo blanco */
+}
+.formulariocontacto__titulo{
+    font-size: 30px;                              /* Tamaño grande para el título */
+    padding: 10px;                                /* Espaciado interno */
+}
+.formulariocontacto__datosformulario{
+    display: flex;                                /* Flexbox */
+    flex-wrap: wrap;                              /* Permitir que los elementos bajen de línea */
+    gap: 20px;                                    /* Espacio entre campos */
+    width: 100%;                                  /* Ocupa todo el ancho disponible */
+}
+.formulariocontacto__fila{
+    display: flex;                                /* Flexbox */
+    flex-direction: column;                       /* Colocar etiqueta y campo uno debajo del otro */
+    gap: 5px;                                     /* Espacio entre ellos */
+}
+.formulariocontacto__label{
+    font-weight: bold;                            /* Texto en negrita */
+}
+.formulariocontacto__input{
+    padding: 10px;                                /* Espaciado interno */
+    border: 2px solid var(--negro);               /* Borde negro */
+    border-radius: 5px;                           /* Bordes redondeados */
+}
+.formulariocontacto__boton{
+    width: 70px;                                  /* Ancho fijo */
+    height: 50px;                                 /* Alto fijo */
+    border: none;                                 /* Sin borde */
+    border-radius: 5px;                           /* Bordes redondeados */
+    color: var(--formulario-boton-letra);         /* Color de texto definido en variables */
+    background-color: var(--formulario-boton);    /* Color de fondo */
+    font-size: 18px;                              /* Tamaño de fuente */
+}
+/* ========== 5. Encabezado de sección ========== */
+.encabezado{
+    padding: 20px;                                /* Espaciado interno */
+    background-color: var(--blanco);              /* Fondo blanco */
+    text-align: center;                           /* Centrar el texto */
+    width: 50%;                                   /* Ancho del 50% de la pantalla */
+    margin: 40px auto;                            /* Centrar horizontalmente con margen vertical */
+}
+.encabezado__titulo{
+    font-size: 32px;                              /* Tamaño grande */
+    font-weight: bold;                            /* Negrita */
+    margin-bottom: 20px;                          /* Espacio inferior */
+    color: var(--encabezados-titulo);             /* Color definido */
+}
+.encabezado__contenedor{
+    display: flex;                                /* Flexbox */
+    align-items: center;                          /* Centrado vertical */
+    justify-content: center;                      /* Centrado horizontal */
+    gap: 8px;                                     /* Espacio entre icono y texto */
+    margin-bottom: 12px;                          /* Espacio inferior */
+    background-color: var(--encabezados-contenedor); /* Fondo azul oscuro */
+    padding: 15px;                                /* Espaciado interno */
+    border-radius: 10px;                          /* Bordes redondeados */
+}
+.encabezado__bi{
+    font-size: 29px;                              /* Tamaño del icono */
+    color: var(--encabezados-icono);              /* Color dorado */
+}
+.encabezado__texto{
+    text-align: justify;                          /* Texto justificado */
+    font-size: 18px;                              /* Tamaño medio */
+    color: var(--blanco);                         /* Texto blanco */
+    font-weight: 500;                             /* Peso medio */
+}
+/* ========== 6. Lista de tareas ========== */
+.listatareas{
+    display: flex;                                /* Flexbox */
+    flex-direction: column;                       /* Elementos en columna */
+    align-items: center;                          /* Centrar horizontalmente */
+    gap: 20px;                                    /* Espacio entre elementos */
+    padding: 20px;                                /* Espaciado interno */
+}
+.listatareas__titulo{
+    font-size: 30px;                              /* Tamaño grande */
+    text-align: center;                           /* Texto centrado */
+    color: var(--lista-titulo);                   /* Color marrón oscuro */
+    margin-bottom: 10px;                          /* Espacio inferior */
+}
+.listatareas__subtitulo{
+    font-size: 25px;                              /* Tamaño medio */
+    color: var(--lista-subtitulo);                /* Color rojo */
+    margin-bottom: 10px;                          /* Espacio inferior */
+    text-align: center;                           /* Texto centrado */
+}
+.listatareas__grupodetareas{
+    display: flex;                                /* Flexbox */
+    flex-direction: column;                       /* Elementos en columna */
+    align-items: center;                          /* Centrar horizontalmente */
+    justify-content: space-evenly;                /* Distribuir espacio equitativamente */
+    list-style: none;                             /* Quitar viñetas */
+    gap: 10px;                                    /* Espacio entre tareas */
+}
+.listatareas__tarea{
+    background-color: var(--lista-tarea-fondo);   /* Fondo amarillo claro */
+    font-size: 20px;                              /* Tamaño medio */
+    padding: 10px 15px;                           /* Espaciado interno */
+    border-radius: 8px;                           /* Bordes redondeados */
+    width: 100%;                                  /* Ocupa todo el ancho disponible */
+    max-width: 600px;                             /* Límite de ancho */
+    text-align: center;                           /* Centrar texto */
+}
+/* ========== 7. Testimonial ========== */
+.testimonial{
+    display: flex;                                /* Flexbox */
+    gap: 15px;                                    /* Espacio entre imagen y texto */
+    align-items: center;                          /* Centrar verticalmente */
+    background-color: var(--testimonial);         /* Fondo celeste */
+    padding: 15px;                                /* Espaciado interno */
+    border-radius: 10px;                          /* Bordes redondeados */
+    max-width: 700px;                             /* Ancho máximo */
+    margin: 40px auto;                            /* Centrado horizontal con margen vertical */
+}
+.testimonial__titulo{
+    font-size: 25px;                              /* Tamaño grande */
+    font-weight: bold;                            /* Negrita */
+}
+.testimonial__avatar{
+    border-radius: 50%;                           /* Imagen circular */
+    width: 90px;                                  /* Ancho fijo */
+    height: 90px;                                 /* Alto fijo */
+}
+.testimonial__texto{
+    font-size: 20px;                              /* Tamaño medio */
+    color: var(--testimonial-texto);              /* Color rojo oscuro */
+    line-height: 1.5;                             /* Altura de línea para mejor legibilidad */
+}
+/* ========== 8. Footer con 3 columnas ========== */
+.footer{
+    display: flex;                                /* Flexbox */
+    justify-content: space-between;               /* Separar columnas */
+    background-color: var(--footer);              /* Fondo gris oscuro */
+    color: var(--footer-titulo);                  /* Texto blanco */
+    padding: 20px;                                /* Espaciado interno */
+}
+.footer__columna{
+    flex: 1;                                      /* Cada columna ocupa mismo ancho */
+    padding: 0 15px;                              /* Espaciado lateral */
+}
+.footer__titulo{
+    font-size: 18px;                              /* Tamaño medio */
+    margin-bottom: 10px;                          /* Espacio inferior */
+    font-weight: bold;                            /* Negrita */
+    border-bottom: 2px solid var(--footer-border-titulo-iconos); /* Línea inferior decorativa */
+    padding-bottom: 5px;                          /* Espaciado con línea */
+}
+.footer__enlace{
+    display: block;                               /* Enlaces como bloques */
+    text-decoration: none;                        /* Sin subrayado */
+    color: var(--footer-enlace-texto);            /* Gris claro */
+    margin: 5px 0;                                /* Espacio vertical */
+}
+.footer__enlace:hover {
+    color: var(--footer-enlace-hover);            /* Blanco al pasar mouse */
+}
+.footer__bi{
+    font-size: 25px;                              /* Tamaño grande */
+    margin-right: 5px;                            /* Espacio a la derecha */
+    color: var(--footer-border-titulo-iconos);    /* Naranja */
+}
+.footer__texto{
+    margin: 5px 0;                                /* Espacio vertical */
+    font-size: 14px;                              /* Tamaño pequeño */
+    color: var(--footer-enlace-texto);            /* Gris claro */
+}
+/* ========== 9. Sección de precios ========== */
+.precios{
+    display: flex;                                /* Flexbox */
+    justify-content: center;                      /* Centrar horizontalmente */
+    gap: 50px;                                    /* Espacio entre tarjetas */
+    width: 50%;                                   /* Ocupa mitad de la pantalla */
+    padding: 15px;                                /* Espaciado interno */
+    margin: 40px auto;                            /* Centrado horizontal con margen vertical */
+    flex-wrap: wrap;                              /* Permitir salto de línea */
+    background-color: var(--precios-fondo);       /* Fondo morado oscuro */
+}
+.precios__titulo{
+    width: 100%;                                  /* Ocupa todo el ancho */
+    text-align: center;                           /* Centrado */
+    font-size: 38px;                              /* Tamaño grande */
+    font-weight: bold;                            /* Negrita */
+    color: var(--precios-titulo);                 /* Color rosa claro */
+}
+.precios__tarjeta{
+    background-color: var(--precios-fondo-borde); /* Fondo blanco */
+    border: 7px solid var( --precios-borde);      /* Borde amarillo */
+    border-radius: 9px;                           /* Bordes redondeados */
+    width: 200px;                                 /* Ancho fijo */
+    text-align: center;                           /* Centrar texto */
+}
+.precios__imagen{
+    width: 100%;                                  /* Imagen ocupa todo el ancho */
+    height: 180px;                                /* Alto fijo */
+    object-fit: cover;                            /* Recorta y ajusta imagen */
+}
+.precios__valor{
+    font-size: 20px;                              /* Tamaño medio */
+    font-weight: bold;                            /* Negrita */
+    color: var(--precios-valor);                  /* Rojo */
+    padding: 10px;                                /* Espaciado interno */
+}
+/* ========== 10. Sidebar de navegación ========== */
+.sidebar{
+    display: flex;                                /* Flexbox */
+    flex-direction: column;                       /* Elementos en columna */
+    background-color: var(--sidebar-fondo);       /* Fondo azul gris */
+    padding: 20px;                                /* Espaciado interno */
+    width: 220px;                                 /* Ancho fijo */
+    height: 100%;                                 /* Ocupa toda la altura */
+    border-radius: 8px;                           /* Bordes redondeados */
+    border: none;                                 /* Sin borde */
+    margin: 20px auto;                            /* Centrado horizontal con margen vertical */
+}
+.sidebar__bi{
+    font-size: 28px;                              /* Tamaño grande */
+    text-align: center;                           /* Centrado */
+    margin-bottom: 10px;                          /* Espacio inferior */
+    color: var(--sidebar-icono);                  /* Blanco */
+}
+.sidebar__titulo{
+    font-size: 22px;                              /* Tamaño medio */
+    font-weight: bold;                            /* Negrita */
+    text-align: center;                           /* Centrado */
+    margin-bottom: 20px;                          /* Espacio inferior */
+    color: var(--sidebar-titulo);                 /* Amarillo claro */
+}
+.sidebar__menu{
+    display: flex;                                /* Flexbox */
+    flex-direction: column;                       /* En columna */
+    gap: 12px;                                    /* Espacio entre items */
+}
+.sidebar__item{
+    display: flex;                                /* Flexbox */
+    align-items: center;                          /* Centrar verticalmente */
+    gap: 10px;                                    /* Espacio entre icono y texto */
+    padding: 12px;                                /* Espaciado interno */
+    background-color: var(--sidebar-items);       /* Fondo verde claro */
+    border-radius: 6px;                           /* Bordes redondeados */
+    color: var(--sidebar-items-texto);            /* Verde oscuro */
+    text-decoration: none;                        /* Sin subrayado */
+    font-size: 16px;                              /* Tamaño de fuente */
+}
+.sidebar__item:hover {
+    background-color: #1abc9c;                  /* Verde agua al pasar mouse */
+    color: var(--blanco);                         /* Texto blanco al pasar mouse */
+}
